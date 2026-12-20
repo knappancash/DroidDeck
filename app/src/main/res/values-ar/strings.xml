@@ -1444,6 +1444,9 @@
     <string name="content_choose_roms">اختر مجلد ROMs.</string>
     <string name="content_retroarch_roms">تصفّح إلى /root/ROMs في RetroArch.</string>
     <string name="content_add_roms">أضف ألعاب %1$s إلى ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">محاكي لكل نظام</string>
+    <string name="content_android_roms">أضف الألعاب إلى هذه المجلدات داخل مجلد ROMs: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">تُفتح هذه الألعاب في محاكٍ آخر. اختر محاكيًا لكل نظام في تبويب الملفات.</string>
     <string name="content_install_named">تثبيت %1$s</string>
     <string name="content_stop_to_install">أوقف الجلسة للتثبيت</string>
     <string name="content_runtime_required">بيئة التشغيل مطلوبة</string>

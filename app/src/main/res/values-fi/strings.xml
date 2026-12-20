@@ -1412,6 +1412,9 @@
     <string name="content_choose_roms">Valitse ROM-kansio.</string>
     <string name="content_retroarch_roms">Selaa kohteeseen /root/ROMs RetroArchissa.</string>
     <string name="content_add_roms">Lisää %1$s-pelit kansioon ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulaattori kullekin järjestelmälle</string>
+    <string name="content_android_roms">Lisää pelit näihin kansioihin ROM-kansiossa: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Nämä pelit avautuvat toisessa emulaattorissa. Valitse emulaattori kullekin järjestelmälle Tiedostot-välilehdellä.</string>
     <string name="content_install_named">Asenna %1$s</string>
     <string name="content_stop_to_install">Lopeta istunto asentaaksesi</string>
     <string name="content_runtime_required">Ajoympäristö vaaditaan</string>

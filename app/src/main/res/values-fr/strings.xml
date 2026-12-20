@@ -1419,6 +1419,9 @@
     <string name="content_choose_roms">Sélectionnez un dossier ROM.</string>
     <string name="content_retroarch_roms">Dans RetroArch, naviguez vers /root/ROMs.</string>
     <string name="content_add_roms">Ajout de %1$s jeux à ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Émulateur pour chaque système</string>
+    <string name="content_android_roms">Ajoutez des jeux dans ces dossiers du dossier ROM : %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Ces jeux s\'ouvrent dans un autre émulateur. Choisissez-en un pour chaque système dans l\'onglet Fichiers.</string>
     <string name="content_install_named">Installer %1$s</string>
     <string name="content_stop_to_install">Arrêter la session pour installer</string>
     <string name="content_runtime_required">Environnement d\'exécution requis</string>

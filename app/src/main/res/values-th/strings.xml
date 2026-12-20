@@ -1405,6 +1405,9 @@
     <string name="content_choose_roms">เลือกโฟลเดอร์ ROM</string>
     <string name="content_retroarch_roms">ไปที่ /root/ROMs ใน RetroArch</string>
     <string name="content_add_roms">เพิ่มเกม %1$s ลงใน ROMs/%2$s</string>
+    <string name="desktop_rom_emulators">อีมูเลเตอร์สำหรับแต่ละระบบ</string>
+    <string name="content_android_roms">เพิ่มเกมลงในโฟลเดอร์เหล่านี้ในโฟลเดอร์ ROM: %1$s</string>
+    <string name="content_rom_emulator_elsewhere">เกมเหล่านี้เปิดในอีมูเลเตอร์อื่น เลือกอีมูเลเตอร์สำหรับแต่ละระบบในแท็บไฟล์</string>
     <string name="content_install_named">ติดตั้ง %1$s</string>
     <string name="content_stop_to_install">หยุดเซสชันเพื่อติดตั้ง</string>
     <string name="content_runtime_required">ต้องมีรันไทม์</string>

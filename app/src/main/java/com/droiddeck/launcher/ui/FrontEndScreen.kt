@@ -239,6 +239,7 @@ class FrontEndActions(
     val onUserApp: (com.droiddeck.launcher.runtime.UserApps.App) -> Unit = {},
     val onBattleNet: () -> Unit = {},
     val onRom: (Library.Rom) -> Unit,
+    val onRomEmulator: (platform: String, emulatorId: String) -> Unit = { _, _ -> },
     val onResume: () -> Unit,
     val onThawSlot: (String) -> Unit = {},
     val onDiscardSlot: (String) -> Unit = {},

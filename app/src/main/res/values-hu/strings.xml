@@ -1412,6 +1412,9 @@
     <string name="content_choose_roms">Válasszon ROMs mappát.</string>
     <string name="content_retroarch_roms">Tallózzon a /root/ROMs mappához a RetroArchban.</string>
     <string name="content_add_roms">Adjon hozzá %1$s játékokat ide: ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulátor rendszerenként</string>
+    <string name="content_android_roms">Adjon hozzá játékokat a ROMs mappa következő mappáihoz: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Ezek a játékok egy másik emulátorban nyílnak meg. Rendszerenként válasszon emulátort a Fájlok lapon.</string>
     <string name="content_install_named">%1$s telepítése</string>
     <string name="content_stop_to_install">Állítsa le a munkamenetet a telepítéshez</string>
     <string name="content_runtime_required">Futtatókörnyezet szükséges</string>

@@ -1404,6 +1404,9 @@
     <string name="content_choose_roms">選擇 ROM 資料夾。</string>
     <string name="content_retroarch_roms">在 RetroArch 中瀏覽到 /root/ROMs。</string>
     <string name="content_add_roms">將 %1$s 遊戲加入 ROMs/%2$s。</string>
+    <string name="desktop_rom_emulators">每個系統的模擬器</string>
+    <string name="content_android_roms">將遊戲加入 ROM 資料夾中的這些資料夾：%1$s。</string>
+    <string name="content_rom_emulator_elsewhere">這些遊戲會在另一個模擬器中開啟。請在「檔案」分頁為每個系統選擇模擬器。</string>
     <string name="content_install_named">安裝 %1$s</string>
     <string name="content_stop_to_install">停止工作階段後安裝</string>
     <string name="content_runtime_required">需要執行環境</string>

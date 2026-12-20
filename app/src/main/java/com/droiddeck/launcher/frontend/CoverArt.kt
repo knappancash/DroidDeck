@@ -28,6 +28,9 @@ object CoverArt {
         "cemu" to listOf("Nintendo_-_Wii_U"),
     )
 
+    private fun collectionsOf(rom: Library.Rom): List<String>? =
+        collections[rom.emulatorId] ?: AndroidEmulators.platform(rom.platform)?.thumbnails?.let(::listOf)
+
     private fun root(context: Context) = File(context.filesDir, "covers")
 
     private fun keyOf(rom: Library.Rom): String =
@@ -39,7 +42,7 @@ object CoverArt {
     fun cached(context: Context, rom: Library.Rom): File? = coverFile(context, rom).takeIf { it.isFile && it.length() > 0 }
 
     private fun wanted(context: Context, rom: Library.Rom): Boolean {
-        if (rom.art != null || cached(context, rom) != null || rom.emulatorId !in collections) return false
+        if (rom.art != null || cached(context, rom) != null || collectionsOf(rom) == null) return false
         val miss = missFile(context, rom)
         return !(miss.isFile && System.currentTimeMillis() - miss.lastModified() < MISS_RETRY_MS)
     }
@@ -72,14 +75,14 @@ object CoverArt {
 
     private fun findUrl(context: Context, rom: Library.Rom): String? {
         val name = rom.hostPath.nameWithoutExtension.removeSuffix(".dec")
-        for (collection in collections.getValue(rom.emulatorId)) {
+        for (collection in collectionsOf(rom).orEmpty()) {
             val exact = thumbnailUrl(collection, name)
             if (exists(exact)) return exact
             nearest(name, names(context, collection))?.let { return thumbnailUrl(collection, it) }
         }
         return when (rom.emulatorId) {
-            "armsx2" -> ps2Serial(rom.hostPath)?.let { "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/$it.jpg" }
-            "dolphin" -> nintendoDiscId(rom.hostPath)?.let { id ->
+            "armsx2", "android-nethersx2" -> ps2Serial(rom.hostPath)?.let { "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/$it.jpg" }
+            "dolphin", "android-dolphin" -> nintendoDiscId(rom.hostPath)?.let { id ->
                 val region = when (id.getOrNull(3)) { 'P' -> "EN"; 'J' -> "JA"; 'K' -> "KO"; else -> "US" }
                 "https://art.gametdb.com/wii/cover/$region/$id.png"
             }

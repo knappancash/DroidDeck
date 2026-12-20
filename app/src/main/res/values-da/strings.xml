@@ -1412,6 +1412,9 @@
     <string name="content_choose_roms">Vælg en ROM-mappe.</string>
     <string name="content_retroarch_roms">Gå til /root/ROMs i RetroArch.</string>
     <string name="content_add_roms">Tilføj %1$s-spil til ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulator for hvert system</string>
+    <string name="content_android_roms">Tilføj spil til disse mapper i ROM-mappen: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Disse spil åbnes i en anden emulator. Vælg en for hvert system under fanen Filer.</string>
     <string name="content_install_named">Installer %1$s</string>
     <string name="content_stop_to_install">Afslut session for at installere</string>
     <string name="content_runtime_required">Runtime påkrævet</string>

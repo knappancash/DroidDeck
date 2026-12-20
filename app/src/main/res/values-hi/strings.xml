@@ -1412,6 +1412,9 @@
     <string name="content_choose_roms">ROM फ़ोल्डर चुनें।</string>
     <string name="content_retroarch_roms">RetroArch में /root/ROMs तक ब्राउज़ करें।</string>
     <string name="content_add_roms">%1$s गेम ROMs/%2$s में जोड़ें।</string>
+    <string name="desktop_rom_emulators">हर सिस्टम के लिए एमुलेटर</string>
+    <string name="content_android_roms">ROM फ़ोल्डर के इन फ़ोल्डरों में गेम जोड़ें: %1$s।</string>
+    <string name="content_rom_emulator_elsewhere">ये गेम किसी दूसरे एमुलेटर में खुलते हैं। फ़ाइलें टैब में हर सिस्टम के लिए एक एमुलेटर चुनें।</string>
     <string name="content_install_named">%1$s इंस्टॉल करें</string>
     <string name="content_stop_to_install">इंस्टॉल करने के लिए सेशन बंद करें</string>
     <string name="content_runtime_required">रनटाइम ज़रूरी</string>

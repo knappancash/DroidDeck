@@ -1658,7 +1658,11 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                             startSession(Intent(this, SessionActivity::class.java)
                                 .putExtra(SessionService.EXTRA_MODE, SessionService.MODE_DESKTOP))
                         },
-                        onEmulator = { e -> launchProgram(e.program) },
+                        onEmulator = { e ->
+                            val app = e.app
+                            if (app == null) launchProgram(e.program)
+                            else startEmulatorApp(app.label) { com.droiddeck.launcher.frontend.AndroidEmulators.openIntent(this, app.packageName) }
+                        },
                         onUserApp = { app ->
                             app.args.firstOrNull()?.let { Library.flatpakNames[it] = app.name }
                             startActivity(Intent(this, SessionActivity::class.java)
@@ -1678,11 +1682,21 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                         onRom = { g ->
                             val e = emulatorList.first { it.id == g.emulatorId }
                             if (!SessionPrefs.soundtracksIngame(this)) com.droiddeck.launcher.playback.SoundtrackController.pause(this)
-                            Intent(this, SessionActivity::class.java)
+                            val app = e.app
+                            if (app != null) Thread({
+                                // A backgrounded RetroArch hangs and drops the next game; only a privileged shell may stop another app.
+                                com.droiddeck.launcher.power.PowerWriters.pick(this)?.exec("am force-stop ${app.packageName}")
+                                ui.post { startEmulatorApp(app.label) { com.droiddeck.launcher.frontend.AndroidEmulators.launchIntent(this, app, g) } }
+                            }, "emulator-launch").start()
+                            else Intent(this, SessionActivity::class.java)
                                 .putExtra(SessionService.EXTRA_MODE, SessionService.MODE_RUN)
                                 .putExtra(SessionService.EXTRA_PROGRAM, e.program)
                                 .putExtra(SessionService.EXTRA_PROGRAM_ARGS, Library.launchArgs(e.id, g.guestPath).toTypedArray())
                                 .let { startActivity(it) }
+                        },
+                        onRomEmulator = { platform, id ->
+                            SessionPrefs.setRomEmulator(this, platform, id)
+                            refreshEmulators()
                         },
                         onThawSlot = { slot -> if (!SessionState.running) thawFrom(slot) },
                         onDiscardSlot = { slot -> discardFrozen(slot) },
@@ -2705,6 +2719,24 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
     }
 
     private fun launchPending(): Boolean = gameLinkReading || (launchCoordinator.hasPending() && !gameLinkTried)
+
+    private fun startEmulatorApp(label: String, intent: () -> Intent?) {
+        com.droiddeck.launcher.ui.DualScreenPanel.yieldTo(taskId, true)
+        try {
+            startActivity(intent() ?: throw IllegalStateException("no launch activity"))
+        } catch (e: Exception) {
+            Log.w(TAG, "emulator: $label did not start", e)
+            com.droiddeck.launcher.ui.DualScreenPanel.yieldTo(taskId, false)
+            android.widget.Toast.makeText(this, getString(R.string.android_app_open_failed_primary, label), android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun refreshEmulators() {
+        Thread({
+            val emus = Library.emulators(this) { id -> DesktopCatalog.installed(this, id) != null }
+            ui.post { emulatorList = emus }
+        }, "emulators").start()
+    }
 
     private fun launchAndroidApp(app: HomeApp.LaunchableApp, displayId: Int?) {
         val onOwnScreen = displayId == null || displayId == (display?.displayId ?: Display.DEFAULT_DISPLAY)

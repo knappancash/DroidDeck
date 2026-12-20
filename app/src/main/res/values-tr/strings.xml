@@ -1404,6 +1404,9 @@
     <string name="content_choose_roms">Bir ROM\'lar klasörü seçin.</string>
     <string name="content_retroarch_roms">RetroArch\'ta /root/ROMs\'a göz atın.</string>
     <string name="content_add_roms">%1$s oyunlarını ROMs/%2$s\'e ekleyin.</string>
+    <string name="desktop_rom_emulators">Her sistem için emülatör</string>
+    <string name="content_android_roms">Oyunları ROM klasöründeki şu klasörlere ekleyin: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Bu oyunlar başka bir emülatörde açılır. Dosyalar sekmesinden her sistem için bir emülatör seçin.</string>
     <string name="content_install_named">%1$s\'i yükle</string>
     <string name="content_stop_to_install">Yüklemek için oturumu durdurun</string>
     <string name="content_runtime_required">Çalışma ortamı gerekli</string>

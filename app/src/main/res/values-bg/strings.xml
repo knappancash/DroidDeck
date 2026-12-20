@@ -1412,6 +1412,9 @@
     <string name="content_choose_roms">Изберете папка за ROM файлове.</string>
     <string name="content_retroarch_roms">Отидете на /root/ROMs в RetroArch.</string>
     <string name="content_add_roms">Добавете игри за %1$s в ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Емулатор за всяка система</string>
+    <string name="content_android_roms">Добавете игри в тези папки в папката за ROM файлове: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Тези игри се отварят в друг емулатор. Изберете емулатор за всяка система в раздела Файлове.</string>
     <string name="content_install_named">Инсталиране на %1$s</string>
     <string name="content_stop_to_install">Спрете сесията, за да инсталирате</string>
     <string name="content_runtime_required">Изисква се среда за изпълнение</string>

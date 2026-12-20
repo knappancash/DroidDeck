@@ -1491,6 +1491,13 @@ object SessionPrefs {
         prefs(context).edit().putString("romsDir", path).apply()
     }
 
+    fun romEmulator(context: Context, platform: String): String =
+        prefs(context).getString("romEmulator_$platform", "") ?: ""
+
+    fun setRomEmulator(context: Context, platform: String, emulatorId: String) {
+        prefs(context).edit().putString("romEmulator_$platform", emulatorId).apply()
+    }
+
     fun logsEnabled(context: Context): Boolean =
         prefs(context).getBoolean("logs", true)
 

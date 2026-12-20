@@ -1428,6 +1428,9 @@
     <string name="content_choose_roms">Выберите папку ROM.</string>
     <string name="content_retroarch_roms">В RetroArch перейдите в /root/ROMs.</string>
     <string name="content_add_roms">Добавьте игры %1$s в ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Эмулятор для каждой системы</string>
+    <string name="content_android_roms">Добавьте игры в эти папки внутри папки ROM: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Эти игры открываются в другом эмуляторе. Выберите эмулятор для каждой системы на вкладке «Файлы».</string>
     <string name="content_install_named">Установить %1$s</string>
     <string name="content_stop_to_install">Остановите сессию для установки</string>
     <string name="content_runtime_required">Требуется среда выполнения</string>

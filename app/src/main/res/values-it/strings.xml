@@ -1411,6 +1411,9 @@
     <string name="content_choose_roms">Scegli una cartella ROM.</string>
     <string name="content_retroarch_roms">Sfoglia fino a /root/ROMs in RetroArch.</string>
     <string name="content_add_roms">Aggiungi i giochi %1$s a ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulatore per ogni sistema</string>
+    <string name="content_android_roms">Aggiungi i giochi a queste cartelle nella cartella ROM: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Questi giochi si aprono in un altro emulatore. Scegline uno per ogni sistema nella scheda File.</string>
     <string name="content_install_named">Installa %1$s</string>
     <string name="content_stop_to_install">Interrompi la sessione per installare</string>
     <string name="content_runtime_required">Runtime richiesto</string>

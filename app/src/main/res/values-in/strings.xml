@@ -1406,6 +1406,9 @@
     <string name="content_choose_roms">Pilih folder ROM.</string>
     <string name="content_retroarch_roms">Jelajahi ke /root/ROMs di RetroArch.</string>
     <string name="content_add_roms">Tambahkan gim %1$s ke ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulator untuk setiap sistem</string>
+    <string name="content_android_roms">Tambahkan gim ke folder berikut di folder ROM: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Gim ini dibuka di emulator lain. Pilih satu emulator untuk setiap sistem di tab File.</string>
     <string name="content_install_named">Instal %1$s</string>
     <string name="content_stop_to_install">Hentikan sesi untuk menginstal</string>
     <string name="content_runtime_required">Runtime diperlukan</string>

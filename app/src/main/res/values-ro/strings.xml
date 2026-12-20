@@ -1420,6 +1420,9 @@
     <string name="content_choose_roms">Alege un folder ROMs.</string>
     <string name="content_retroarch_roms">Navighează la /root/ROMs în RetroArch.</string>
     <string name="content_add_roms">Adaugă jocuri %1$s în ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulator pentru fiecare sistem</string>
+    <string name="content_android_roms">Adaugă jocuri în aceste foldere din folderul ROMs: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Aceste jocuri se deschid în alt emulator. Alege câte unul pentru fiecare sistem în fila Fișiere.</string>
     <string name="content_install_named">Instalează %1$s</string>
     <string name="content_stop_to_install">Oprește sesiunea pentru a instala</string>
     <string name="content_runtime_required">Mediu de execuție necesar</string>

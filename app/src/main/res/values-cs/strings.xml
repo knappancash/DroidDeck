@@ -1428,6 +1428,9 @@
     <string name="content_choose_roms">Vyberte složku ROMs.</string>
     <string name="content_retroarch_roms">Přejděte v RetroArchu na /root/ROMs.</string>
     <string name="content_add_roms">Přidejte hry %1$s do ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Emulátor pro každý systém</string>
+    <string name="content_android_roms">Přidejte hry do těchto složek ve složce ROM: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Tyto hry se otevírají v jiném emulátoru. Vyberte emulátor pro každý systém na kartě Soubory.</string>
     <string name="content_install_named">Instalovat %1$s</string>
     <string name="content_stop_to_install">Instalace vyžaduje zastavení relace</string>
     <string name="content_runtime_required">Vyžadován runtime</string>

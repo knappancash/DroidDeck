@@ -124,7 +124,7 @@ internal fun DesktopPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
         modifier = modifier.clipToBounds(),
         start = if (narrow) 20.dp else 44.dp, bottom = 44.dp,
         background = {
-            DesktopWall(installed.map { it.iconRes } + apps.mapNotNull { it.icon })
+            DesktopWall(installed.map { it.icon } + apps.mapNotNull { it.icon })
         },
         scrim = { lifted ->
             WallFade()
@@ -207,11 +207,11 @@ private fun DesktopDock(
                             val app = apps.firstOrNull { "user:${it.key}" == k }
                             if (e != null) {
                                 val system = if (e.systemRes != 0) stringResource(e.systemRes) else e.system.replaceFirstChar { c -> c.uppercase() }
+                                val detail = if (e.id == "retroarch") system else "$system · " + pluralStringResource(R.plurals.mode_added_count, e.games.size, e.games.size)
                                 DesktopCard(
-                                    k, e.name,
-                                    if (e.id == "retroarch") system else "$system · " + pluralStringResource(R.plurals.mode_added_count, e.games.size, e.games.size),
-                                    art = e.iconRes, first = i == 0,
-                                ) { at -> openFrom(at, e.iconRes, k) }
+                                    k, e.name, if (e.app != null) "Android · $detail" else detail,
+                                    art = e.icon, first = i == 0,
+                                ) { at -> openFrom(at, e.icon, k) }
                             } else if (flatpak != null) DesktopCard(
                                 k, flatpak.name, flatpak.summary ?: stringResource(R.string.flathub_name),
                                 art = flatpak.icon ?: com.droiddeck.launcher.store.FlathubApi.iconUrl(flatpak.id), first = i == 0,
@@ -360,7 +360,7 @@ private fun DesktopCard(
 }
 
 @Composable
-private fun DesktopFiles(s: FrontEndState, a: FrontEndActions) {
+internal fun DesktopFiles(s: FrontEndState, a: FrontEndActions) {
     val ctx = LocalContext.current
     SettingsGroup(stringResource(R.string.setup_tool_files)) {
         SettingsRow(stringResource(R.string.setup_tool_files), stringResource(R.string.setup_tool_files_hint)) {
@@ -368,6 +368,17 @@ private fun DesktopFiles(s: FrontEndState, a: FrontEndActions) {
         }
         SettingsRow(stringResource(R.string.setup_tool_roms), s.romsDir ?: stringResource(R.string.setup_tool_roms_hint)) {
             SecondaryButton(stringResource(R.string.setup_choose), compact = true, onClick = a.onRoms)
+        }
+    }
+    val choices = com.droiddeck.launcher.frontend.AndroidEmulators.platforms.map { it to romCandidates(s, it.id) }.filter { it.second.size > 1 }
+    if (choices.isNotEmpty()) SettingsGroup(stringResource(R.string.desktop_rom_emulators)) {
+        val host = rememberMenuHost()
+        for ((platform, candidates) in choices) {
+            ChoiceRow(
+                host, "rom-emulator-${platform.id}", platform.name, platform.folders.joinToString(", "),
+                candidates.map { it.id to if (it.app != null) "${it.name} · Android" else it.name },
+                romOwner(s, platform.id) ?: candidates.first().id,
+            ) { id -> a.onRomEmulator(platform.id, id) }
         }
     }
     if (s.desktopPresent) SettingsGroup(stringResource(R.string.content_linux_desktop)) {

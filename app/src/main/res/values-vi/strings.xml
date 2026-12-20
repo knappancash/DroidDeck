@@ -1405,6 +1405,9 @@
     <string name="content_choose_roms">Chọn một thư mục ROM.</string>
     <string name="content_retroarch_roms">Duyệt đến /root/ROMs trong RetroArch.</string>
     <string name="content_add_roms">Thêm game %1$s vào ROMs/%2$s.</string>
+    <string name="desktop_rom_emulators">Trình giả lập cho từng hệ máy</string>
+    <string name="content_android_roms">Thêm game vào các thư mục này trong thư mục ROM: %1$s.</string>
+    <string name="content_rom_emulator_elsewhere">Các game này mở bằng trình giả lập khác. Chọn một trình giả lập cho từng hệ máy trong thẻ Tệp.</string>
     <string name="content_install_named">Cài %1$s</string>
     <string name="content_stop_to_install">Dừng phiên để cài</string>
     <string name="content_runtime_required">Cần runtime</string>

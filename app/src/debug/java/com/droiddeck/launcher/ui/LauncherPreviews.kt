@@ -44,6 +44,39 @@ private fun MoreLayout(rows: Boolean) = PreviewHost {
     FrontEndScreen(sampleState(navigate = "more"), sampleActions)
 }
 
+/** Linux and Android emulators that cover the same systems, so the Files tab offers a choice for each. */
+private val sampleEmulators: List<com.droiddeck.launcher.frontend.Library.Emulator> = run {
+    fun android(id: String, label: String) = com.droiddeck.launcher.frontend.AndroidEmulators.apps.first { it.id == id }.let { app ->
+        com.droiddeck.launcher.frontend.Library.Emulator(
+            id, label, app.platforms.mapNotNull { com.droiddeck.launcher.frontend.AndroidEmulators.platform(it)?.name }.joinToString(" / "),
+            app.packages.first(), true, emptyList(), app.platforms.toSet(),
+            com.droiddeck.launcher.frontend.AndroidEmulators.Installed(app, app.packages.first(), label, null),
+        )
+    }
+    listOf(
+        com.droiddeck.launcher.frontend.Library.Emulator("dolphin", "Dolphin", "GameCube / Wii", "", true, emptyList(), setOf("gc", "wii")),
+        com.droiddeck.launcher.frontend.Library.Emulator("duckstation", "DuckStation", "PlayStation", "", true, emptyList(), setOf("psx")),
+        android("android-dolphin", "Dolphin Emulator"),
+        android("android-nethersx2", "NetherSX2"),
+        android(com.droiddeck.launcher.frontend.AndroidEmulators.RETROARCH, "RetroArch (AArch64)"),
+    )
+}
+
+@Composable
+private fun RomEmulators() = PreviewHost {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp)) {
+        DesktopFiles(sampleState(emulators = sampleEmulators, romsDir = "/storage/emulated/0/ROMs"), sampleActions)
+    }
+}
+
+@Composable
+private fun AndroidEmulatorPage() = PreviewHost {
+    FrontEndScreen(sampleState(navigate = "emu:android-nethersx2", emulators = sampleEmulators, romsDir = "/storage/emulated/0/ROMs"), sampleActions)
+}
+
+@DroidDeckPreviews @Composable private fun RomEmulatorsPreview() = RomEmulators()
+@DroidDeckPreviews @Composable private fun AndroidEmulatorPagePreview() = AndroidEmulatorPage()
+
 @DroidDeckPreviews @Composable private fun MoreGridPreview() = MoreLayout(rows = false)
 @DroidDeckPreviews @Composable private fun MoreListPreview() = MoreLayout(rows = true)
 
@@ -245,6 +278,8 @@ internal val previewCases: List<PreviewCase> = portsPreviewCases + componentsPre
     PreviewCase("more-grid") { MoreLayout(rows = false) },
     PreviewCase("more-list") { MoreLayout(rows = true) },
     PreviewCase("steam-tab") { Launcher("steam") },
+    PreviewCase("rom-emulators") { RomEmulators() },
+    PreviewCase("android-emulator-page") { AndroidEmulatorPage() },
     PreviewCase("library", storesLoaded) { Launcher("games") },
     PreviewCase("library-empty", storesLoaded) { Launcher("games", games = emptyList()) },
     PreviewCase("library-ratings", storesLoaded) { RatedLibrary() },
